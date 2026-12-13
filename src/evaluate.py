@@ -8,7 +8,7 @@ te = (meta["strat_fold"] == 10).values
 Y = meta.loc[te, classes].values
 pid = meta.loc[te, "patient_id"].values
 
-names = ["agesex", "lr", "xgb_ecg", "xgb", "cnn"]
+names = ["agesex", "lr", "xgb_ecg", "xgb", "cnn", "cnn_lead8", "cnn_limb6", "cnn_II", "cnn_I"]
 P = {}
 for n in names:
     P[n] = np.load("data/pred_" + n + "_test.npy")
@@ -31,7 +31,7 @@ for r in range(R):
         for j in range(5):
             auc[n][r, j] = roc_auc_score(Y[idx, j], P[n][idx, j])
             ap[n][r, j] = average_precision_score(Y[idx, j], P[n][idx, j])
-    if (r + 1) % 250 == 0:
+    if (r + 1) % 100 == 0:
         print("bootstrap", r + 1)
 
 
@@ -56,9 +56,7 @@ def diff(a, b):
     print(a, "minus", b, "| AUROC diff", ci(d), "| AUPRC diff", ci(e))
 
 
-diff("xgb_ecg", "agesex")
-diff("cnn", "xgb_ecg")
-diff("cnn", "lr")
-diff("cnn+xgb_ecg", "cnn")
-diff("cnn+xgb_ecg", "xgb_ecg")
+pairs = [("xgb_ecg", "agesex"), ("cnn", "xgb_ecg"), ("cnn", "lr"), ("cnn+xgb_ecg", "cnn"), ("cnn_lead8", "cnn"), ("cnn_limb6", "cnn_lead8"), ("cnn_II", "cnn_I"), ("cnn_limb6", "cnn_II"), ("cnn_I", "agesex"), ("cnn_lead8", "xgb_ecg")]
+for a, b in pairs:
+    diff(a, b)
 print("done")
