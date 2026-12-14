@@ -28,7 +28,11 @@ I trained models to read 10-second, 12-lead ECG recordings and score them for fi
 
 ## Why this project
 
-[Write two or three sentences here in your own words: why ECGs, and what you wanted to find out.]
+My first healthcare project predicted sepsis in ICU patients using classical models ([repo](https://github.com/vishwajeet-web12/icu-sepsis-early-warning)). The natural next question was how deep learning compares, and how much better it really is than well-built features.
+
+ECGs suit that question. A 12-lead recording can be described by hand, through heart rate, wave heights and the shape of a typical beat, and it can also be fed raw into a neural network. The dataset is large, open to anyone, and comes with patient-level splits, so I could make the comparison fair and put confidence intervals on it. I also wanted to know how much of the signal a model needs. If one lead carries most of it, that matters for devices that record a single lead.
+
+I cared less about building the highest-scoring model than about finding out where each approach holds up and where it doesn't, and saying so plainly. The "Problems I ran into" and "What I would not claim" sections are part of the result, not an afterthought.
 
 ## What I found
 
