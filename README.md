@@ -4,7 +4,11 @@
 
 > Research prototype built on a public dataset. Not a medical device and not for diagnosis.
 
-**Live demo:** https://YOUR-APP-LINK
+**Live demo:** [ecg-classification-ptbxl.streamlit.app](https://ecg-classification-ptbxl.streamlit.app/)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ecg-classification-ptbxl.streamlit.app/)
+
+*Free hosting puts the app to sleep when nobody has visited for a while. If you see a "wake up" button, press it and give it a moment.*
 
 ![The app on a normal recording](figs/app_explore.png)
 
